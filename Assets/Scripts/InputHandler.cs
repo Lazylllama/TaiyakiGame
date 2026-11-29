@@ -11,6 +11,10 @@ public class InputHandler : MonoBehaviour {
 	[SerializeField] public InputActionReference sprintAction;
 	[SerializeField] public InputActionReference interactAction;
 
+	[Header("Pickup/Drop")]
+	[SerializeField] private float pickupDistance = 2f;
+	[SerializeField] private LayerMask pickupLayerMask;
+
 	private void Awake() {
 		if (Instance != null && Instance != this) {
 			Destroy(this);
@@ -47,5 +51,7 @@ public class InputHandler : MonoBehaviour {
 		if (ctx.performed) {
 			Debug.Log($"{ctx.action.name} triggered");
 		}
+
+		Debug.Log("Interact triggered");
 	}
 }
