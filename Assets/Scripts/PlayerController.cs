@@ -3,9 +3,12 @@ using UnityEngine;
 using UnityEngine.InputSystem;
 
 public class PlayerController : MonoBehaviour {
-	[SerializeField]         Transform playerCamera;
+	[SerializeField] private Transform playerCamera;
+	[SerializeField] public  Transform holdPoint;
 	[SerializeField] private float     speed;
 	[SerializeField] private float     sprintSpeed;
+
+	public static PlayerController Instance { get; private set; }
 
 	private InputActionReference move;
 	private InputActionReference sprint;
@@ -13,6 +16,12 @@ public class PlayerController : MonoBehaviour {
 	private float                yVelocity;
 
 	private void Awake() {
+		if (Instance != null && Instance != this) {
+			Destroy(this);
+		} else {
+			Instance = this;
+		}
+
 		characterController = GetComponent<CharacterController>();
 		Cursor.lockState    = CursorLockMode.Locked;
 	}
