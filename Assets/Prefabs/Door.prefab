@@ -9,7 +9,8 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 4465767544319949241}
-  m_Layer: 0
+  - component: {fileID: 4485221266953614317}
+  m_Layer: 8
   m_Name: Door
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -33,6 +34,25 @@ Transform:
   - {fileID: 6838979060550552421}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &4485221266953614317
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3590787834713940094}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c060617c334e4f81a74c15326d6e76e2, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::DoorHandler
+  doorRotate: {fileID: 7573570056442688036}
+  isUnlocked: 0
+  openSpeed: 0.5
+  openAngle: -90
+  closeAngle: 0
+  openAnimationType: 19
+  doorOpen: 0
 --- !u!1 &6426700664466184636
 GameObject:
   m_ObjectHideFlags: 0
@@ -47,7 +67,7 @@ GameObject:
   - component: {fileID: 3861956349217747511}
   - component: {fileID: 5377444294782711574}
   - component: {fileID: 3130387270840643696}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: DoorFrame
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -860,7 +880,7 @@ MonoBehaviour:
   m_PreserveMeshAssetOnDestroy: 0
   assetGuid: 
   m_Mesh: {fileID: 0}
-  m_VersionIndex: 3461
+  m_VersionIndex: 3536
   m_IsSelectable: 1
   m_SelectedFaces: 
   m_SelectedEdges: []
@@ -985,7 +1005,7 @@ GameObject:
   - component: {fileID: 6034610051223148911}
   - component: {fileID: 1093023139877861940}
   - component: {fileID: 380593551928783158}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: DoorDoor
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -1001,7 +1021,7 @@ Transform:
   m_GameObject: {fileID: 7573570056442688036}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: -0.08062744, y: -3.045898, z: 0.29900074}
+  m_LocalPosition: {x: 0.053022407, y: -0.2287581, z: 1.7725788}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -1117,47 +1137,47 @@ MonoBehaviour:
   - m_Vertices: 0d00000010000000i
   m_SharedTextures: []
   m_Positions:
-  - {x: 0.028141022, y: 5.6342797, z: -1.6003604}
-  - {x: 0.028141022, y: 5.6342797, z: 1.4735775}
-  - {x: 0.23915863, y: 5.6342797, z: -1.6003604}
-  - {x: 0.23915863, y: 5.6342797, z: 1.4735775}
-  - {x: 0.028141022, y: -0.000000026040652, z: -1.6003604}
-  - {x: 0.028141022, y: -0.000000026040652, z: 1.4735775}
-  - {x: 0.028141022, y: 5.6342797, z: -1.6003604}
-  - {x: 0.028141022, y: 5.6342797, z: 1.4735775}
-  - {x: 0.23915863, y: 0, z: -1.6003604}
-  - {x: 0.028141022, y: -0.000000026040652, z: -1.6003604}
-  - {x: 0.23915863, y: 5.6342797, z: -1.6003604}
-  - {x: 0.028141022, y: 5.6342797, z: -1.6003604}
-  - {x: 0.028141022, y: -0.000000026040652, z: 1.4735775}
-  - {x: 0.23915863, y: 0, z: 1.473578}
-  - {x: 0.028141022, y: 5.6342797, z: 1.4735775}
-  - {x: 0.23915863, y: 5.6342797, z: 1.4735775}
-  - {x: 0.23915863, y: 0, z: 1.473578}
-  - {x: 0.23915863, y: 0, z: -1.6003604}
-  - {x: 0.23915863, y: 5.6342797, z: 1.4735775}
-  - {x: 0.23915863, y: 5.6342797, z: -1.6003604}
+  - {x: -0.105508804, y: 2.8171399, z: -3.0739384}
+  - {x: -0.105508804, y: 2.8171399, z: -0.00000047683716}
+  - {x: 0.105508804, y: 2.8171399, z: -3.0739384}
+  - {x: 0.105508804, y: 2.8171399, z: -0.00000047683716}
+  - {x: -0.105508804, y: -2.8171399, z: -3.0739384}
+  - {x: -0.105508804, y: -2.8171399, z: -0.00000047683716}
+  - {x: -0.105508804, y: 2.8171399, z: -3.0739384}
+  - {x: -0.105508804, y: 2.8171399, z: -0.00000047683716}
+  - {x: 0.105508804, y: -2.8171399, z: -3.0739384}
+  - {x: -0.105508804, y: -2.8171399, z: -3.0739384}
+  - {x: 0.105508804, y: 2.8171399, z: -3.0739384}
+  - {x: -0.105508804, y: 2.8171399, z: -3.0739384}
+  - {x: -0.105508804, y: -2.8171399, z: -0.00000047683716}
+  - {x: 0.105508804, y: -2.8171399, z: 0}
+  - {x: -0.105508804, y: 2.8171399, z: -0.00000047683716}
+  - {x: 0.105508804, y: 2.8171399, z: -0.00000047683716}
+  - {x: 0.105508804, y: -2.8171399, z: 0}
+  - {x: 0.105508804, y: -2.8171399, z: -3.0739384}
+  - {x: 0.105508804, y: 2.8171399, z: -0.00000047683716}
+  - {x: 0.105508804, y: 2.8171399, z: -3.0739384}
   m_Textures0:
-  - {x: 0.028141022, y: -1.6003604}
-  - {x: 0.028141022, y: 1.4735775}
-  - {x: 0.23915863, y: -1.6003604}
-  - {x: 0.23915863, y: 1.4735775}
-  - {x: 1.6003604, y: -0.000000026040652}
-  - {x: -1.4735775, y: -0.000000026040652}
-  - {x: 1.6003604, y: 5.6342797}
-  - {x: -1.4735775, y: 5.6342797}
-  - {x: 0.23915863, y: 0}
-  - {x: 0.028141022, y: -0.000000026040652}
-  - {x: 0.23915863, y: 5.6342797}
-  - {x: 0.028141022, y: 5.6342797}
-  - {x: -0.028144352, y: -0.000000026040652}
-  - {x: -0.23916195, y: 0}
-  - {x: -0.028144352, y: 5.6342797}
-  - {x: -0.23916195, y: 5.6342797}
-  - {x: 1.473578, y: 0}
-  - {x: -1.6003604, y: 0}
-  - {x: 1.4735775, y: 5.6342797}
-  - {x: -1.6003604, y: 5.6342797}
+  - {x: -0.105508804, y: -3.0739384}
+  - {x: -0.105508804, y: -0.00000047683716}
+  - {x: 0.105508804, y: -3.0739384}
+  - {x: 0.105508804, y: -0.00000047683716}
+  - {x: 3.0739384, y: -2.8171399}
+  - {x: 0.00000047683716, y: -2.8171399}
+  - {x: 3.0739384, y: 2.8171399}
+  - {x: 0.00000047683716, y: 2.8171399}
+  - {x: 0.105508804, y: -2.8171399}
+  - {x: -0.105508804, y: -2.8171399}
+  - {x: 0.105508804, y: 2.8171399}
+  - {x: -0.105508804, y: 2.8171399}
+  - {x: 0.105508804, y: -2.8171399}
+  - {x: -0.105508804, y: -2.8171399}
+  - {x: 0.105508804, y: 2.8171399}
+  - {x: -0.105508804, y: 2.8171399}
+  - {x: 0, y: -2.8171399}
+  - {x: -3.0739384, y: -2.8171399}
+  - {x: -0.00000047683716, y: 2.8171399}
+  - {x: -3.0739384, y: 2.8171399}
   m_Textures2: []
   m_Textures3: []
   m_Tangents:
@@ -1190,7 +1210,7 @@ MonoBehaviour:
   m_PreserveMeshAssetOnDestroy: 0
   assetGuid: 
   m_Mesh: {fileID: 0}
-  m_VersionIndex: 3426
+  m_VersionIndex: 3507
   m_IsSelectable: 1
   m_SelectedFaces: 
   m_SelectedEdges: []
@@ -1260,7 +1280,7 @@ MeshRenderer:
   m_IgnoreNormalsForChartDetection: 0
   m_ImportantGI: 0
   m_StitchLightmapSeams: 1
-  m_SelectedEditorRenderState: 3
+  m_SelectedEditorRenderState: 2
   m_MinimumChartSize: 4
   m_AutoUVMaxDistance: 0.5
   m_AutoUVMaxAngle: 89

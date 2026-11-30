@@ -14,8 +14,7 @@ public class InputHandler : MonoBehaviour {
 	[SerializeField] public InputActionReference interactAction;
 
 	[Header("Pickup/Drop")]
-	[SerializeField] private float pickupDistance = 2f;
-	[SerializeField] private LayerMask pickupLayerMask;
+	[SerializeField] private float interactDistance = 4f;
 
 	[Header("Crosshair")]
 	[SerializeField] private RawImage crosshairRawImage;
@@ -31,7 +30,9 @@ public class InputHandler : MonoBehaviour {
 		} else {
 			Instance = this;
 		}
+	}
 
+	private void OnEnable() {
 		moveAction.action.Enable();
 		sprintAction.action.Enable();
 
@@ -45,23 +46,29 @@ public class InputHandler : MonoBehaviour {
 		interactAction.action.performed += OnInteract;
 	}
 
+	private void OnDisable() {
+		dropAction.action.performed     -= OnDrop;
+		pauseAction.action.performed    -= OnPause;
+		interactAction.action.performed -= OnInteract;
+	}
+
 	private void Update() {
-		if (GetLookingAtCollider()) {
+		if (GetLookingAt().HasValue) {
 			crosshairRawImage.texture = interactableCrosshair;
 		} else {
 			crosshairRawImage.texture = defaultCrosshair;
 		}
 	}
 
-	private Collider GetLookingAtCollider() {
+	private RaycastHit? GetLookingAt() {
 		if (!Camera.main) return null;
 
 		var ray = Camera.main.ViewportPointToRay(new Vector3(0.5f, 0.5f, 0f));
 
-		if (!Physics.Raycast(ray, out var hit, pickupDistance, pickupLayerMask)) return null;
+		if (!Physics.Raycast(ray, out var hit, interactDistance, Settings.InteractableLayerMask)) return null;
 		if (!hit.collider) return null;
 
-		return hit.collider;
+		return hit;
 	}
 
 	private void OnDrop(InputAction.CallbackContext ctx) {
@@ -91,14 +98,32 @@ public class InputHandler : MonoBehaviour {
 			return;
 		}
 
-		if (heldItem != null) heldItem.Drop();
-		else {
-			var collider = GetLookingAtCollider();
-			if (collider == null) return;
-			if (!collider.TryGetComponent(out IPickup pickup)) return;
+		if (heldItem != null) {
+			heldItem.Drop();
+			heldItem = null;
+		} else {
+			var hit = GetLookingAt();
+			if (!hit.HasValue) return;
+			if (!hit.Value.collider) return;
 
-			pickup.Pickup();
-			heldItem = pickup;
+			if (hit.Value.collider.TryGetComponent(out IPickup pickup)) {
+				Debug.Log($"Picked up {pickup}");
+				pickup.Pickup();
+				heldItem = pickup;
+				return;
+			}
+
+			if (hit.Value.collider.TryGetComponent(out IInteractable interactable)) {
+				Debug.Log($"Interacted with {interactable}");
+				interactable.Interact();
+				return;
+			}
+
+			if (hit.Value.collider.GetComponentInParent<IInteractable>() is { } parentInteractable) {
+				Debug.Log($"Interacted with {parentInteractable}");
+				parentInteractable.Interact();
+				return;
+			}
 		}
 	}
 }

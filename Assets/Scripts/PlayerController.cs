@@ -1,4 +1,5 @@
 using System;
+using Unity.Cinemachine;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
@@ -10,10 +11,11 @@ public class PlayerController : MonoBehaviour {
 
 	public static PlayerController Instance { get; private set; }
 
-	private InputActionReference move;
-	private InputActionReference sprint;
-	private CharacterController  characterController;
-	private float                yVelocity;
+	private InputActionReference           move;
+	private InputActionReference           sprint;
+	private CharacterController            characterController;
+	private CinemachineInputAxisController axisController;
+	private float                          yVelocity;
 
 	private void Awake() {
 		if (Instance != null && Instance != this) {
@@ -22,6 +24,7 @@ public class PlayerController : MonoBehaviour {
 			Instance = this;
 		}
 
+		axisController      = GetComponentInChildren<CinemachineInputAxisController>();
 		characterController = GetComponent<CharacterController>();
 		Cursor.lockState    = CursorLockMode.Locked;
 	}
@@ -29,6 +32,9 @@ public class PlayerController : MonoBehaviour {
 	private void Start() {
 		move   = InputHandler.Instance.moveAction;
 		sprint = InputHandler.Instance.sprintAction;
+
+		axisController.Controllers[0].Input.Gain = Preferences.LookSensitivity;
+		axisController.Controllers[1].Input.Gain = -Preferences.LookSensitivity;
 	}
 
 	private void Update() {
