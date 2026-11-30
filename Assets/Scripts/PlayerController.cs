@@ -32,12 +32,12 @@ public class PlayerController : MonoBehaviour {
 	private void Start() {
 		move   = InputHandler.Instance.moveAction;
 		sprint = InputHandler.Instance.sprintAction;
-
-		axisController.Controllers[0].Input.Gain = Preferences.LookSensitivity;
-		axisController.Controllers[1].Input.Gain = -Preferences.LookSensitivity;
 	}
 
 	private void Update() {
+		axisController.Controllers[0].Input.Gain = Application.isFocused ? Preferences.LookSensitivity : 0;
+		axisController.Controllers[1].Input.Gain = Application.isFocused ? -Preferences.LookSensitivity : 0;
+
 		var input       = move.action.ReadValue<Vector2>();
 		var isSprinting = sprint.action.IsPressed();
 
