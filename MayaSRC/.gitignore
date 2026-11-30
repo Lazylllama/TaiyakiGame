@@ -1,0 +1,18 @@
+# temp and backup
+*.swp
+*.mel.bak
+*.ma.bak
+*.mb.bak
+*.tmp
+incrementalSave/
+
+# cache, renders and dat
+cache/
+bifrost/
+xgen/
+images/
+movies/
+clips/
+sound/
+autosave/
+sceneAssembly/
