@@ -47,7 +47,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::DoorHandler
   doorRotate: {fileID: 7573570056442688036}
-  isUnlocked: 1
+  isUnlocked: 0
   openSpeed: 0.5
   openAngle: -90
   closeAngle: 0
